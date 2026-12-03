@@ -1,1 +1,94 @@
-﻿# ­ƒÆ¼ App de Comentarios  Proyecto base para el **sprint de Vibe Coding** de la Semana 1. Trayecto: **Arquitectos de Orquestaci├│n e Ingenier├¡a IA**.  > ÔÜá´©Å **Este proyecto est├í incompleto a prop├│sito** ÔÇö te falta agregar la feature que el docente te pida. Vas a hacerlo vos (con ayuda de OpenCode) durante la actividad. **No mires la solucion de nadie.**  ---  ## ­ƒÜÇ C├│mo empezar  ### 1. Descargar el proyecto  Desde una terminal, **clon├í el repositorio** (o descargalo en ZIP y descomprimilo):  ```bash git clone <URL_DEL_REPO> app-comentarios cd app-comentarios ```  > ­ƒöù El link del repo lo vas a recibir por mail / cartelera / tema. Si est├ís en el aula, > la carpeta tambi├®n va a estar en `silicon/app-comentarios/`.  ### 2. Abrir con OpenCode  En la misma carpeta del proyecto, ejecut├í:  ```bash opencode ```  Esto abre OpenCode con el proyecto cargado. Confirm├í que el ├írbol de archivos aparezca a la izquierda (`api/`, `css/`, `js/`, `sql/`).  ### 3. Preparar la base de datos (solo la primera vez)  La app necesit├í una base MySQL. Abr├¡ XAMPP (o tu servidor), inici├í **Apache y MySQL**, y desde `http://localhost/phpmyadmin/` ejecut├í el script:  ```sql -- abr├¡ este archivo y ejecutalo en phpMyAdmin sql/schema.sql ```  > Usa usuario `root` sin contrase├▒a por defecto. Si tu configuraci├│n es distinta, > actualiz├í los valores en `config.php`.  ### 4. Probar que la app funcione  Abr├¡ `http://localhost/app-comentarios/index.html` en tu navegador. Deber├¡as ver el formulario y la lista de comentarios con 3 ejemplos precargados.  ---  ## ÔÜÖ´©Å Stack del proyecto  | Capa | Tecnolog├¡a | |---|---| | Frontend | HTML5 + CSS nativo + JavaScript vanilla (`fetch`) | | Backend | PHP 8 (`api/comments.php` ÔÇö API REST) | | Base de datos | MySQL 8 (`sql/schema.sql`) | | Estructura | `api/` + `css/` + `js/` + `sql/` |  ÔÜá´©Å **No usa frameworks, no usa bundlers, no usa librer├¡as externas.** CSS y JS vanilla a prop├│sito.  ---  ## ­ƒôü Estructura de carpetas  ``` app-comentarios/ Ôö£ÔöÇÔöÇ index.html          ÔåÆ p├ígina principal (formulario + lista) Ôö£ÔöÇÔöÇ config.php          ÔåÆ credenciales de la base de datos Ôö£ÔöÇÔöÇ api/ Ôöé   ÔööÔöÇÔöÇ comments.php    ÔåÆ API REST de comentarios (GET/POST/DELETE) Ôö£ÔöÇÔöÇ css/ Ôöé   ÔööÔöÇÔöÇ style.css       ÔåÆ estilos nativos, variables CSS Ôö£ÔöÇÔöÇ js/ Ôöé   ÔööÔöÇÔöÇ app.js          ÔåÆ l├│gica de frontend (fetch + render) ÔööÔöÇÔöÇ sql/     ÔööÔöÇÔöÇ schema.sql      ÔåÆ crear BD, tabla e insertar datos de ejemplo ```  ---  ## Ô£Å´©Å La actividad (resumen)  Durante el sprint vas a pedirle a OpenCode que agregue una feature **sin contexto y sin especificaci├│n** (por ejemplo: *"agreg├í la posibilidad de responder a un comentario"*). El objetivo es que **falle** para detectar los s├¡ntomas del vibe coding.  Anot├í en la gu├¡a de la actividad (`actividad/index.html`) qu├® problemas detect├ís: si inventa archivos, viola el estilo, genera c├│digo que rompe lo ya hecho, no valida inputs, no escribe tests, etc. Despu├®s lo debatimos en grupo.  ---  ## ÔØô FAQ  **┬┐No pude instalar OpenCode?** Pod├®s hacer el sprint con ChatGPT o Gemini pegando el contenido del proyecto en el chat (ver FAQ en el material de lectura).  **┬┐Necesito algo m├ís?** Node.js y Git ya configurados (ver checklist del material de lectura).  **┬┐Rompo algo?** No pasa nada: **es justamente para eso**. Guard├í una copia del repo antes de empezar si quer├®s, o hac├® `git reset --hard` para volver al estado original.  ---  *Trayecto: Arquitectos de Orquestaci├│n e Ingenier├¡a IA ┬À Mgter. Ing. Agust├¡n Encina ┬À 2026*
+﻿# 💬 App de Comentarios
+
+Sistema cliente-servidor para publicar y listar comentarios en una conversación única bajo metodología **Spec-Driven Development (SDD)**.
+
+Proyecto desarrollado a lo largo del trayecto **Arquitectos de Orquestación e Ingeniería IA** (Silicon Misiones).
+
+---
+
+## 🏛️ Arquitectura y Metodología
+
+El proyecto evoluciona desde el sprint inicial de la Semana 1 hasta un sistema verificado con calidad e integridad en la Semana 11:
+
+- **SDD (Spec-Driven Development):** Especificación canónica viva en [`specs/001-publicar-comentarios/`](specs/001-publicar-comentarios/):
+  - `requirements.md`: Reglas de negocio (RN-001 a RN-010) y criterios de aceptación EARS (F-COM-001, F-COM-002, F-RES-001).
+  - `design.md`: Decisiones técnicas de arquitectura (ADR D-01 a D-07) y matriz de trazabilidad.
+- **Contexto Basal del Agente:** Reglas inmutables y límites de alcance definidos en [`AGENTS.md`](AGENTS.md).
+- **Protocolo MCP (Model Context Protocol):** Conexión segura a base de datos de solo lectura para introspección de esquemas y detección de brechas.
+- **Memoria y HITL (Human-in-the-Loop):** Gobernanza de memoria persistente con Engram (`topic_key` estable) subordinada estrictamente a la spec, con matriz de autonomía.
+- **Pipeline de Calidad e Integridad (CI/CD):** Workflow en [`.github/workflows/ci.yml`](.github/workflows/ci.yml) con jobs de calidad (`quality`: lint PHP, validación de sintaxis), SAST (`semgrep`), escaneo de secretos (`gitleaks`) y compuertas de aprobación (*approval gates*) para entornos de staging y production.
+
+---
+
+## 🛠️ Stack Tecnológico
+
+| Capa | Tecnología | Características |
+|---|---|---|
+| **Frontend** | HTML5 semántico + CSS nativo + JavaScript Vanilla | Consumo asíncrono con `fetch`, renderizado anidado y neutralización XSS estricta (`escapeHTML`). |
+| **Backend** | PHP 8.3 (`api/comments.php`) | API REST con PDO, emulación de sentencias preparadas desactivada (anti-SQLi) y validación autoritativa en el servidor. |
+| **Base de Datos** | MySQL (`sql/schema.sql`) | Dos tablas independientes (`comments` y `replies`) vinculadas con clave foránea `ON DELETE CASCADE` para garantizar estructuralmente un solo nivel. |
+| **CI/CD** | GitHub Actions | Linters, Semgrep SAST, Gitleaks y approval gates para despliegue. |
+
+---
+
+## 🚀 Puesta en Marcha Local
+
+### 1. Clonar el repositorio
+```bash
+git clone https://github.com/elias6720/app-comentarios.git
+cd app-comentarios
+```
+
+### 2. Base de datos (MySQL)
+Iniciar el servicio de MySQL (por ejemplo en XAMPP) y ejecutar el script DDL canónico:
+```bash
+mysql -u root -p < sql/schema.sql
+```
+*O importar el archivo `sql/schema.sql` desde phpMyAdmin.*
+
+### 3. Configuración
+Verificar los parámetros de conexión en `config.php` (por defecto conecta a `127.0.0.1` en la base `app_comentarios` con usuario `root`).
+
+### 4. Ejecución
+Servir el proyecto mediante Apache (en `htdocs/app-comentarios`) o con el servidor embebido de PHP:
+```bash
+php -S localhost:8000
+```
+Abrir `http://localhost:8000/index.html` en el navegador.
+
+---
+
+## 📂 Estructura del Repositorio
+
+```text
+app-comentarios/
+├── .github/workflows/ci.yml            # Pipeline de calidad, Semgrep y approval gates
+├── api/
+│   └── comments.php                   # Endpoints GET (conversación) y POST (comentarios/respuestas)
+├── css/
+│   └── style.css                      # Variables de diseño y estilos de tarjetas y respuestas
+├── js/
+│   └── app.js                         # Renderizado asíncrono del DOM y neutralización XSS
+├── specs/001-publicar-comentarios/
+│   ├── requirements.md                # Requisitos funcionales y reglas de negocio
+│   └── design.md                      # ADRs, arquitectura de módulos y trazabilidad
+├── sql/
+│   └── schema.sql                     # DDL canónico de tablas comments y replies
+├── AGENTS.md                          # Reglas soberanas, protocolo de memoria y HITL
+├── config.php                         # Conexión centralizada PDO
+├── index.html                         # Marcado semántico y estructura de conversación
+├── registro_semana5.md                # Evidencia de Plan Mode y andamiaje inicial
+├── registro_bucle_semana6.md          # Bitácora del Bucle del Agente (Plan-Act-Eval-Adj)
+├── plan_conexion_mcp_semana7.md       # Mapeo spec ↔ esquema e introspección MCP
+├── semana8_skills_registry.md         # Catálogo de Agent Skills modulares
+├── semana9_plan_orquestacion.md       # Orquestador-Worker y Git Worktrees
+├── semana10_memoria_hitl.md           # Gobernanza de memoria persistente y Matriz de Autonomía
+└── semana11_taller_pipeline.md        # Diseño de Quality Gates y auditoría de seguridad
+```
+
+---
+
+## 👤 Autor
+
+**Elias A. Gonzalez**  
+*Trayecto de Arquitectos de Orquestación e Ingeniería IA — Silicon Misiones (2026)*
